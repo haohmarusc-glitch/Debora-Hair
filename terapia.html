@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Debora Hair — Cachos & Terapia</title>
+  <meta name="description" content="Salão de terapia para cachos: acolhimento, protocolos e cuidado contínuo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f1ea;
+      --bg-soft: #fffaf5;
+      --ink: #3a2f2a;
+      --muted: #7a6a60;
+      --accent: #b56b5a;
+      --accent-deep: #8f4f42;
+      --line: #e6d7cb;
+      --card: #ffffff;
+      --sage: #6e8b7a;
+      --shadow: 0 12px 40px rgba(58, 47, 42, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Outfit", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #f3e0d4 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #e8efe9 0%, transparent 50%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-deep); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 241, 234, 0.85);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 0; gap: 1rem;
+    }
+    .logo {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem; font-weight: 600; letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+    .logo span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 0.9rem 1.2rem; font-size: 0.92rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent-deep); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.35rem; border-radius: 999px;
+      background: var(--accent); color: #fff; font-weight: 600;
+      border: none; text-decoration: none; box-shadow: var(--shadow);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { background: var(--accent-deep); text-decoration: none; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--accent-deep);
+      border: 1px solid var(--line); box-shadow: none;
+    }
+    .btn-ghost:hover { background: var(--bg-soft); }
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--sage); font-weight: 600; margin-bottom: 0.8rem;
+    }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0 0 0.75rem; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+    h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); }
+    h3 { font-size: 1.35rem; color: var(--accent-deep); margin-bottom: 1rem; }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 36rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 28px;
+      padding: 1.6rem; box-shadow: var(--shadow);
+    }
+    .hero-card ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+    .hero-card li {
+      padding: 0.7rem 0; border-top: 1px solid var(--line);
+      display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.95rem;
+    }
+    .hero-card li:first-child { border-top: none; }
+    .dot {
+      width: 0.55rem; height: 0.55rem; border-radius: 50%;
+      background: var(--accent); margin-top: 0.45rem; flex: none;
+    }
+    section { padding: 3.2rem 0; }
+    .section-head { max-width: 38rem; margin-bottom: 2rem; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about {
+      background: var(--bg-soft); border: 1px solid var(--line);
+      border-radius: 28px; padding: 2rem; box-shadow: var(--shadow);
+    }
+    .about p { color: var(--muted); margin: 0 0 1rem; }
+    .about p:last-child { margin-bottom: 0; }
+    .tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .tab {
+      border: 1px solid var(--line); background: var(--bg-soft); color: var(--muted);
+      padding: 0.55rem 1rem; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 500;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+    .groups { display: grid; gap: 1.2rem; }
+    .group {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.35rem 1.4rem; box-shadow: var(--shadow);
+    }
+    .group-label {
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--sage); font-weight: 600; margin-bottom: 0.85rem;
+    }
+    .service {
+      display: grid; grid-template-columns: 1fr; gap: 0.25rem;
+      padding: 0.85rem 0; border-top: 1px solid var(--line);
+    }
+    .service:first-of-type { border-top: none; padding-top: 0; }
+    .service strong { font-weight: 600; color: var(--ink); }
+    .service span { color: var(--muted); font-size: 0.95rem; }
+    .soon {
+      margin-top: 1.5rem; padding: 1rem 1.2rem; border-radius: var(--radius);
+      background: #f0e8e0; color: var(--muted); font-size: 0.92rem; border: 1px dashed var(--line);
+    }
+    .contact {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.4rem; align-items: stretch;
+    }
+    .contact-card, .contact-form {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 28px; padding: 1.7rem; box-shadow: var(--shadow);
+    }
+    .contact-card p { color: var(--muted); }
+    .contact-card .meta { margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .contact-card .meta li { padding: 0.45rem 0; color: var(--ink); }
+    label { display: block; font-size: 0.85rem; font-weight: 500; margin: 0.85rem 0 0.35rem; }
+    input, select, textarea {
+      width: 100%; padding: 0.75rem 0.9rem; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--bg-soft); font: inherit; color: var(--ink);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 0.8rem; }
+    footer {
+      padding: 2rem 0 2.5rem; color: var(--muted); font-size: 0.88rem;
+      border-top: 1px solid var(--line); margin-top: 1rem;
+    }
+    @media (max-width: 860px) {
+      .hero, .contact { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#topo">Debora <span>Hair</span></a>
+      <nav>
+        <a href="#filosofia">Filosofia</a>
+        <a href="#cardapios">Cardápios</a>
+        <a href="#contato">Agendar</a>
+      </nav>
+      <a class="btn" href="#contato">Quero cuidar do meu cacho</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Cachos · Terapia · Acolhimento</div>
+        <h1>Cuidado que escuta o seu cacho</h1>
+        <p>
+          Um salão pensado como spa de cabelo cacheado: rituais calmos, protocolos honestos
+          e manutenção que acompanha o clima, a rotina e a história do seu fio.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#cardapios">Ver cardápios</a>
+          <a class="btn btn-ghost" href="#filosofia">Nossa filosofia</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Destaques">
+        <div class="eyebrow">No Debora Hair</div>
+        <h2 style="font-size:1.8rem;margin-bottom:0.2rem;">Terapia com presença</h2>
+        <ul>
+          <li><span class="dot"></span><div>Acolhimento antes do protocolo — chá, escuta e tempo.</div></li>
+          <li><span class="dot"></span><div>Cardápios claros: do raio-X do cacho à noite quieta de terapia.</div></li>
+          <li><span class="dot"></span><div>Cuidado feito para Santa Catarina: umidade, praia e cacho real.</div></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="filosofia">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Filosofia</div>
+          <h2>Menos pressa. Mais ritual.</h2>
+        </div>
+        <div class="about">
+          <p>
+            Acreditamos que cacho pede leitura — porosidad, elasticidade, couro, clima —
+            e não um pacote genérico. Por isso cada visita começa com acolhimento e termina
+            com orientação prática para casa.
+          </p>
+          <p>
+            Nossos cardápios misturam terapia de fio, cuidado de couro e experiências de spa:
+            vapor, óleo quente, silêncio, trilha de sessões. Sem promessas milagrosas;
+            com presença, técnica e respeito ao cabelo natural.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapios">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Serviços</div>
+          <h2>Dois cardápios, um só cuidado</h2>
+          <p>Escolha o menu principal de terapia ou os protocolos complementares. Tudo pensado para cachos.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Escolher cardápio">
+          <button class="tab active" type="button" data-tab="c1" role="tab" aria-selected="true">Cardápio 1 — Terapia & ritual</button>
+          <button class="tab" type="button" data-tab="c2" role="tab" aria-selected="false">Cardápio 2 — Protocolos</button>
+        </div>
+
+        <div id="c1" class="menu-panel active" role="tabpanel">
+          <div class="groups">
+            <article class="group">
+              <div class="group-label">Acolhimento</div>
+              <div class="service"><strong>Ritual de Acolhimento</strong><span>Chá, massagem leve no couro e check-in da sensação do cabelo na chegada.</span></div>
+              <div class="service"><strong>Escuta do Couro</strong><span>Três perguntas + toque (coceira, oleosidade, tensão) para ajustar a terapia do dia.</span></div>
+              <div class="service"><strong>Terapia do Silêncio</strong><span>Atendimento sem conversa: só ritual, música baixa e pausa.</span></div>
+            </article>
+            <article class="group">
+              <div class="group-label">Terapia do cacho</div>
+              <div class="service"><strong>Raio-X do Cacho</strong><span>Ficha rápida (porosidade, elasticidade, ressecamento, foto) antes do protocolo.</span></div>
+              <div class="service"><strong>Banho de Vapor</strong><span>Vapor + terapia escolhida para aprofundar o cuidado no fio.</span></div>
+              <div class="service"><strong>Detox / Reset do Cacho</strong><span>Limpeza suave e alívio de build-up quando o cacho “não bebe água”.</span></div>
+              <div class="service"><strong>Clínica de Transição</strong><span>Protocolo e educação para quem sai de química ou abraça o cacho natural.</span></div>
+            </article>
+            <article class="group">
+              <div class="group-label">Manutenção</div>
+              <div class="service"><strong>Trilha de 4 Sessões</strong><span>Hidratação → nutrição → reconstrução → selagem, com datas já combinadas.</span></div>
+              <div class="service"><strong>Selinho Quinzenal de Umidade</strong><span>Visita rápida (30–40 min) só para repor umidade entre as sessões grandes.</span></div>
+              <div class="service"><strong>Pós-Praia / Pós-Piscina</strong><span>Express de 45–60 min para tirar sal/cloro e devolver maciez (verão SC).</span></div>
+            </article>
+            <article class="group">
+              <div class="group-label">Experiências</div>
+              <div class="service"><strong>Noite do Cacho</strong><span>Faixa semanal só de terapias, ambiente calmo, sem química ao lado.</span></div>
+              <div class="service"><strong>Cacho de Evento</strong><span>Terapia + finalização para festa, com ensaio curto dias antes.</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="c2" class="menu-panel" role="tabpanel">
+          <div class="groups">
+            <article class="group">
+              <div class="group-label">Protocolos na cadeira</div>
+              <div class="service"><strong>Óleo Quente no Cacho</strong><span>Óleo aquecido + toalha térmica para nutrição profunda e sensação de spa.</span></div>
+              <div class="service"><strong>Desembaraço sem Dor</strong><span>Desembaraço lento com técnica e leave-in, priorizando conforto e a fibra.</span></div>
+              <div class="service"><strong>Shot de Proteína Express</strong><span>Ampola rápida (20–30 min) quando o cacho está elástico demais ou “borrachudo”.</span></div>
+              <div class="service"><strong>Anti-frizz de Umidade</strong><span>Terapia e finalização pensadas para o clima úmido de Santa Catarina.</span></div>
+            </article>
+            <article class="group">
+              <div class="group-label">Couro e proteção</div>
+              <div class="service"><strong>Equilíbrio de Couro Oleoso</strong><span>Limpeza suave + cuidado leve no fio para raiz oleosa e ponta seca.</span></div>
+              <div class="service"><strong>Blindagem Pré-Calor</strong><span>Protocolo curto antes de secador, prancha ou sol, para reduzir quebra.</span></div>
+              <div class="service"><strong>Preparo Pré-Química</strong><span>Fortalecimento dias antes de coloração ou luzes, para o cacho aguentar melhor.</span></div>
+            </article>
+            <article class="group">
+              <div class="group-label">Para quem e o que leva</div>
+              <div class="service"><strong>Cacho Kids</strong><span>Ritual curto para crianças: lavagem gentil, terapia leve e finalização sem pressa.</span></div>
+              <div class="service"><strong>Sachê de Aftercare</strong><span>Mini kit no fim da terapia (leave-in + cartão de cuidados) para os primeiros dias.</span></div>
+              <div class="service"><strong>Linha do Tempo do Cacho</strong><span>Foto padronizada a cada visita na ficha, para ver a evolução do tratamento.</span></div>
+            </article>
+          </div>
+        </div>
+
+        <p class="soon"><strong>Em breve:</strong> oficina mensal, rodinha de dúvidas, diário do cacho e outros rituais da nossa pesquisa — sem poluir o cardápio de hoje.</p>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Contato</div>
+          <h2>Agende sua terapia</h2>
+          <p>Conte o que seu cacho precisa. Respondemos para combinar horário e protocolo.</p>
+        </div>
+        <div class="contact">
+          <div class="contact-card">
+            <h3>Debora Hair</h3>
+            <p>Terapia para cachos com acolhimento de spa. Santa Catarina.</p>
+            <ul class="meta">
+              <li><strong>WhatsApp / telefone:</strong> (atualize com o número do salão)</li>
+              <li><strong>Instagram:</strong> @debora.hair</li>
+              <li><strong>Horário:</strong> sob agendamento · Noite do Cacho em dias especiais</li>
+            </ul>
+            <p style="margin-top:1.4rem;">
+              Prefere o sistema de agenda online? Use também o agendamento do salão quando estiver ativo.
+            </p>
+          </div>
+          <form class="contact-form" action="#" method="get" onsubmit="event.preventDefault(); alert('Mensagem pronta para enviar pelo WhatsApp do salão. Substitua o número na página quando for ao ar.');">
+            <h3>Pedido de horário</h3>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" required placeholder="Seu nome" />
+            <label for="servico">Serviço de interesse</label>
+            <select id="servico" name="servico">
+              <option>Raio-X do Cacho</option>
+              <option>Banho de Vapor</option>
+              <option>Trilha de 4 Sessões</option>
+              <option>Óleo Quente no Cacho</option>
+              <option>Anti-frizz de Umidade</option>
+              <option>Cacho Kids</option>
+              <option>Outro / ainda não sei</option>
+            </select>
+            <label for="msg">Mensagem</label>
+            <textarea id="msg" name="msg" placeholder="Tipo de cacho, o que te incomoda, melhor dia..."></textarea>
+            <div style="margin-top:1.1rem;">
+              <button class="btn" type="submit">Quero agendar</button>
+            </div>
+            <p class="form-note">Formulário de demonstração — ligue ao WhatsApp oficial na publicação.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© Debora Hair — Cachos & Terapia. Cardápios 1 e 2.</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".tab").forEach(function (t) {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".menu-panel").forEach(function (p) {
+          p.classList.remove("active");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.getElementById(tab.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
